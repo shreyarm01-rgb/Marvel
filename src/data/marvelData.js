@@ -1,4 +1,5 @@
 import { FILM_DETAILS } from "./filmDetails.js";
+import { SERIES_DETAILS } from "./seriesDetails.js";
 
 export const PHASES = [
   { id: 1, name: "Phase One", tag: "The First Avenger Saga", years: "2008–2012", color: "#C4232B", dark: "#7A1519" },
@@ -84,9 +85,10 @@ export const T = [
   ["Avengers: Secret Wars", "film", "Dec 2027", 6, "Worlds converge. The saga ends.", false, "upcoming"],
 ].map((row, i) => {
   const [title, type, date, phase, blurb, isLoki, status, image] = row;
-  const details = type === "film" ? FILM_DETAILS[title] : null;
+  const id = i + 1;
+  const details = type === "film" ? FILM_DETAILS[title] : SERIES_DETAILS[id];
   return {
-    id: i + 1,
+    id,
     title,
     type,
     date,

@@ -1,3 +1,5 @@
+import { FILM_DETAILS } from "./filmDetails.js";
+
 export const PHASES = [
   { id: 1, name: "Phase One", tag: "The First Avenger Saga", years: "2008–2012", color: "#C4232B", dark: "#7A1519" },
   { id: 2, name: "Phase Two", tag: "Age of Heroes", years: "2013–2015", color: "#1E4A8C", dark: "#122E58" },
@@ -82,6 +84,7 @@ export const T = [
   ["Avengers: Secret Wars", "film", "Dec 2027", 6, "Worlds converge. The saga ends.", false, "upcoming"],
 ].map((row, i) => {
   const [title, type, date, phase, blurb, isLoki, status, image] = row;
+  const details = type === "film" ? FILM_DETAILS[title] : null;
   return {
     id: i + 1,
     title,
@@ -92,5 +95,8 @@ export const T = [
     isLoki: !!isLoki,
     status: status || "released",
     image: image || null,
+    synopsis: details?.synopsis || null,
+    endCredits: details?.endCredits || null,
+    characters: details?.characters || null,
   };
 });

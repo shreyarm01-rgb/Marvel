@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { PHASES, T } from "../data/marvelData.js";
 import { TitleCard } from "../components/TitleCard.jsx";
+import { DoomsdayWatchlistBanner } from "../components/DoomsdayWatchlistBanner.jsx";
 
 function Hero({ goPhase }) {
   const [muted, setMuted] = useState(true);
@@ -87,7 +88,7 @@ function PhaseRow({ phase, items, onOpen, sectionRef, isFirst }) {
   return (
     <div
       ref={sectionRef}
-      className={`mb-8 sm:mb-13 scroll-mt-20 sm:scroll-mt-22 relative ${isFirst ? "mt-[32px] sm:mt-[56px]" : "mt-[16px] sm:mt-[20px]"}`}
+      className={`mb-8 sm:mb-13 scroll-mt-20 sm:scroll-mt-22 relative ${isFirst ? "mt-[24px] sm:mt-[36px]" : "mt-[16px] sm:mt-[20px]"}`}
     >
       <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-8 mb-3 sm:mb-4 flex-wrap">
         <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
@@ -132,6 +133,9 @@ export function HomePage({ onOpen, phaseRefs }) {
     <main>
       <Hero goPhase={goPhase} />
       <section className="w-full pb-8">
+        <div className="w-full px-4 sm:px-8 pt-6 sm:pt-8">
+          <DoomsdayWatchlistBanner />
+        </div>
         {PHASES.map((phase, idx) => (
           <PhaseRow
             key={phase.id}

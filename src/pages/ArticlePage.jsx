@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { PHASES, TYPE_LABEL, T } from "../data/marvelData.js";
 import { TitleCard } from "../components/TitleCard.jsx";
+import { DoomsdayWatchlistBanner } from "../components/DoomsdayWatchlistBanner.jsx";
 
 function RelatedCarousel({ phase, onOpen }) {
   const scrollRef = useRef(null);
@@ -186,11 +187,39 @@ export function ArticlePage({ onOpen }) {
                 ? "After stealing the Tesseract during the events of Avengers: Endgame, Loki is captured by the Time Variance Authority — a bureaucracy policing the sacred timeline. Rather than being erased, Loki is recruited to help hunt a dangerous variant."
                 : `Released on ${item.date}, ${item.title} expanded the continuity with unmatched spectacle, character dynamics, and lasting ramifications across the multiverse timeline.`}
             </p>
+            {item.characters && (
+              <div className="mt-5">
+                <h2
+                  className="font-bangers text-[20px] sm:text-[24px] tracking-wide my-0 mb-2"
+                  style={{ color: phase.dark }}
+                >
+                  MAIN & NOTABLE CHARACTERS
+                </h2>
+                <p className="m-0 text-[14.5px] sm:text-[16px] leading-relaxed">
+                  {item.characters}
+                </p>
+              </div>
+            )}
+            <div className="mt-5">
+              <DoomsdayWatchlistBanner compact />
+            </div>
           </div>
         </div>
 
         {/* ARTICLE BODY */}
         <article className="font-fredoka text-[15px] sm:text-[16.5px] leading-relaxed text-black mt-4 sm:mt-6">
+          {item.synopsis && (
+            <>
+              <h2
+                className="font-bangers text-[22px] sm:text-[28px] tracking-wide my-0 mt-6 sm:mt-8 mb-2 sm:mb-2.5"
+                style={{ color: phase.dark }}
+              >
+                FILM SYNOPSIS
+              </h2>
+              <p className="mb-4">{item.synopsis}</p>
+            </>
+          )}
+
           <h2
             className="font-bangers text-[22px] sm:text-[28px] tracking-wide my-0 mt-6 sm:mt-8 mb-2 sm:mb-2.5"
             style={{ color: phase.dark }}
@@ -221,6 +250,26 @@ export function ArticlePage({ onOpen }) {
           <p className="m-0">
             Positioned in {phase.name} ({phase.tag}), this release connects directly with the overarching saga narrative. Explore adjacent titles in Phase {item.phase} to follow the complete viewing order.
           </p>
+
+          {item.endCredits && (
+            <section className="mt-6 sm:mt-8 border-[3px] border-[var(--ink)] bg-[var(--paper-2)] p-4 sm:p-5 shadow-[4px_4px_0_var(--ink)] sm:shadow-[6px_6px_0_var(--ink)]">
+              <div className="flex items-center gap-2.5 flex-wrap mb-2">
+                <span
+                  className="font-oswald font-bold text-[11px] sm:text-[12px] tracking-widest uppercase text-[var(--paper)] px-2.5 py-0.5 border-2 border-[var(--ink)]"
+                  style={{ background: phase.color }}
+                >
+                  POST-CREDITS DISPATCH
+                </span>
+                <h2
+                  className="font-bangers text-[22px] sm:text-[26px] tracking-wide m-0"
+                  style={{ color: phase.dark }}
+                >
+                  END-CREDITS SCENE
+                </h2>
+              </div>
+              <p className="m-0">{item.endCredits}</p>
+            </section>
+          )}
         </article>
 
         {/* CTA BUTTON */}

@@ -6,6 +6,7 @@ import { Footer } from "./components/Footer.jsx";
 import { HomePage } from "./pages/HomePage.jsx";
 import { BlogPage } from "./pages/BlogPage.jsx";
 import { ArticlePage } from "./pages/ArticlePage.jsx";
+import { BeforeDoomsdayPage } from "./pages/BeforeDoomsdayPage.jsx";
 import { DoomsdayModal } from "./components/DoomsdayModal.jsx";
 
 function AppContent() {
@@ -39,6 +40,7 @@ function AppContent() {
         />
         <Route path="/blog" element={<BlogPage onOpen={handleOpenItem} />} />
         <Route path="/article/:id" element={<ArticlePage onOpen={handleOpenItem} />} />
+        <Route path="/before-doomsday" element={<BeforeDoomsdayPage />} />
       </Routes>
 
       <Footer />
